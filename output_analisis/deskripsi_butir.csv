@@ -1,0 +1,13 @@
+"Kode","Butir","Mean","SD","Min","Max"
+"X1","Push kode sumber tugas secara rutin",3.386,0.97,1,5
+"X2","README.md lengkap (deskripsi & cara menjalankan)",3.318,1.052,1,5
+"X3","Pesan commit jelas dan terstruktur",3.523,0.902,1,5
+"X4","Struktur folder rapi & visibilitas repositori",3.773,0.803,1,5
+"X5","Screenshot hasil program & info bahasa/framework",3.364,0.865,1,5
+"X6","Update dokumentasi setelah mata kuliah selesai",3.409,0.871,1,5
+"Y1","Profil GitHub rapi dan siap masuk CV",3.114,0.868,1,5
+"Y2","Pin proyek tugas terbaik di halaman utama",3.091,0.91,1,5
+"Y3","Koleksi proyek siap didemokan saat wawancara",3.136,1.002,1,5
+"Y4","Percaya diri saat proyek ditinjau dosen/perekrut",3.136,0.955,1,5
+"Y5","Dokumentasi membantu menjelaskan alur & arsitektur",3.455,0.975,1,5
+"Y6","Portofolio siap bersaing untuk magang/kerja",3.455,0.82,2,5
