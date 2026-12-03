@@ -2,10 +2,17 @@
 ANALISIS REGRESI LINEAR SEDERHANA
 ====================================================================
 
+Judul penelitian:
+  Pengaruh Kebiasaan Dokumentasi Tugas Kuliah Menggunakan GitHub
+  terhadap Kesiapan Portofolio Digital Mahasiswa pada Mahasiswa TI
+  UIN Salatiga
+
+Subjek          : Mahasiswa Program Studi Teknologi Informasi UIN Salatiga
+
 File data       : Penelitian Kelompok 2 (Responses).xlsx
 Jumlah responden: 44 orang
-Variabel X      : Intensitas Pengelolaan Repositori GitHub (X)
-Variabel Y      : Kesiapan Portofolio Digital untuk Magang/Kerja (Y)
+Variabel X      : Kebiasaan Dokumentasi Tugas Kuliah Menggunakan GitHub (X)
+Variabel Y      : Kesiapan Portofolio Digital Mahasiswa (Y)
 Skor variabel   : rata-rata butir (rentang 1-5)
 Butir X         : X1, X2, X3, X4, X5, X6
 Butir Y         : Y1, Y2, Y3, Y4, Y5, Y6
@@ -18,8 +25,8 @@ Hipotesis statistik:
   H1: β ≠ 0  (terdapat pengaruh X terhadap Y)
 
 Hipotesis penelitian:
-  H0: Tidak terdapat pengaruh yang signifikan Intensitas Pengelolaan Repositori GitHub (X) terhadap Kesiapan Portofolio Digital untuk Magang/Kerja (Y).
-  H1: Terdapat pengaruh yang signifikan Intensitas Pengelolaan Repositori GitHub (X) terhadap Kesiapan Portofolio Digital untuk Magang/Kerja (Y).
+  H0: Tidak terdapat pengaruh yang signifikan Kebiasaan Dokumentasi Tugas Kuliah Menggunakan GitHub terhadap Kesiapan Portofolio Digital Mahasiswa.
+  H1: Terdapat pengaruh yang signifikan Kebiasaan Dokumentasi Tugas Kuliah Menggunakan GitHub terhadap Kesiapan Portofolio Digital Mahasiswa.
 
 Kriteria keputusan (α = 0,05):
   - Jika p < 0,05, maka H0 ditolak dan H1 diterima.
@@ -154,7 +161,7 @@ e. Uji F: F(1, 42) = 50,75, p < 0,001.
 --------------------------------------------------------------------
 8. KESIMPULAN
 --------------------------------------------------------------------
-Terdapat pengaruh positif dan signifikan Intensitas Pengelolaan Repositori GitHub (X) terhadap Kesiapan Portofolio Digital untuk Magang/Kerja (Y). Persamaan regresinya adalah Y = 0,4982 + 0,7894 X dengan R-squared sebesar 0,5472 (sedang). Semakin tinggi intensitas pengelolaan repositori GitHub, semakin tinggi kesiapan portofolio digital mahasiswa untuk magang/kerja. 
+Terdapat pengaruh positif dan signifikan Kebiasaan Dokumentasi Tugas Kuliah Menggunakan GitHub terhadap Kesiapan Portofolio Digital Mahasiswa. Persamaan regresinya adalah Y = 0,4982 + 0,7894 X dengan R-squared sebesar 0,5472 (sedang). Semakin tinggi kebiasaan dokumentasi tugas kuliah menggunakan GitHub, semakin tinggi kesiapan portofolio digital mahasiswa. 
 
 Keputusan uji: H0 ditolak dan H1 diterima (p < 0,001; taraf signifikansi 0,05).
 

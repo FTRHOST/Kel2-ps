@@ -2,9 +2,9 @@
 # TUGAS KELOMPOK - ANALISIS REGRESI LINEAR SEDERHANA
 # Program Studi Teknologi Informasi - UIN Salatiga
 #
-# Judul penelitian (contoh):
-#   "Pengaruh Intensitas Pengelolaan Repositori GitHub terhadap Kesiapan
-#    Portofolio Digital Mahasiswa untuk Magang/Kerja"
+# Judul penelitian:
+#   "Pengaruh Kebiasaan Dokumentasi Tugas Kuliah Menggunakan GitHub terhadap
+#    Kesiapan Portofolio Digital Mahasiswa pada Mahasiswa TI UIN Salatiga"
 #
 # Cara menjalankan:
 #   1. Pastikan file Excel "Penelitian Kelompok 2 (Responses).xlsx" berada
@@ -57,14 +57,27 @@ folder_out  <- file.path(folder_kerja, "output_analisis")
 kolom_identitas <- 1:4          # Timestamp, Nama Lengkap, Angkatan, NIM
 kolom_item      <- 5:16         # 12 butir pernyataan Likert
 
+# Judul dan subjek penelitian
+judul_penelitian <- paste0(
+  "Pengaruh Kebiasaan Dokumentasi Tugas Kuliah Menggunakan GitHub ",
+  "terhadap Kesiapan Portofolio Digital Mahasiswa pada Mahasiswa TI UIN Salatiga"
+)
+subjek_penelitian <- "Mahasiswa Program Studi Teknologi Informasi UIN Salatiga"
+
 # Pembagian item:
-#   X = butir 1-6  -> kebiasaan/pengelolaan repositori GitHub
-#   Y = butir 7-12 -> kesiapan portofolio digital untuk magang/kerja
+#   X = butir 1-6  -> kebiasaan dokumentasi tugas kuliah menggunakan GitHub
+#   Y = butir 7-12 -> kesiapan portofolio digital mahasiswa
 item_x <- 1:6
 item_y <- 7:12
 
-label_x <- "Intensitas Pengelolaan Repositori GitHub (X)"
-label_y <- "Kesiapan Portofolio Digital untuk Magang/Kerja (Y)"
+nama_x <- "Kebiasaan Dokumentasi Tugas Kuliah Menggunakan GitHub"
+nama_y <- "Kesiapan Portofolio Digital Mahasiswa"
+label_x <- paste0(nama_x, " (X)")
+label_y <- paste0(nama_y, " (Y)")
+
+# Bentuk huruf kecil untuk narasi
+nama_x_kecil <- "kebiasaan dokumentasi tugas kuliah menggunakan GitHub"
+nama_y_kecil <- "kesiapan portofolio digital mahasiswa"
 
 # Label singkat tiap butir (hanya untuk mempermudah membaca output)
 instrumen <- data.frame(
@@ -273,6 +286,10 @@ jalankan_analisis <- function() {
   cat("====================================================================\n")
   cat("ANALISIS REGRESI LINEAR SEDERHANA\n")
   cat("====================================================================\n\n")
+  cat("Judul penelitian:\n")
+  cat(strwrap(judul_penelitian, width = 68, prefix = "  "), sep = "\n")
+  cat("\n")
+  cat("Subjek          : ", subjek_penelitian, "\n\n", sep = "")
   cat("File data       : ", basename(nama_file), "\n", sep = "")
   cat("Jumlah responden: ", n, " orang\n", sep = "")
   cat("Variabel X      : ", label_x, "\n", sep = "")
@@ -290,10 +307,10 @@ jalankan_analisis <- function() {
   cat("  H0: β = 0  (tidak terdapat pengaruh X terhadap Y)\n")
   cat("  H1: β ≠ 0  (terdapat pengaruh X terhadap Y)\n\n")
   cat("Hipotesis penelitian:\n")
-  cat("  H0: Tidak terdapat pengaruh yang signifikan ", label_x,
-      " terhadap ", label_y, ".\n", sep = "")
-  cat("  H1: Terdapat pengaruh yang signifikan ", label_x,
-      " terhadap ", label_y, ".\n\n", sep = "")
+  cat("  H0: Tidak terdapat pengaruh yang signifikan ", nama_x,
+      " terhadap ", nama_y, ".\n", sep = "")
+  cat("  H1: Terdapat pengaruh yang signifikan ", nama_x,
+      " terhadap ", nama_y, ".\n\n", sep = "")
   cat("Kriteria keputusan (α = 0,05):\n")
   cat("  - Jika p < 0,05, maka H0 ditolak dan H1 diterima.\n")
   cat("  - Jika p ≥ 0,05, maka H0 tidak ditolak.\n\n")
@@ -516,22 +533,21 @@ jalankan_analisis <- function() {
 
   if (p_b1 < 0.05 && b1 > 0) {
     kesimpulan <- paste0(
-      "Terdapat pengaruh positif dan signifikan ", label_x,
-      " terhadap ", label_y, ". Persamaan regresinya adalah ", persamaan,
+      "Terdapat pengaruh positif dan signifikan ", nama_x,
+      " terhadap ", nama_y, ". Persamaan regresinya adalah ", persamaan,
       " dengan R-squared sebesar ", angka_id(r2, 4), " (", kategori_r2(r2), "). ",
-      "Semakin tinggi intensitas pengelolaan repositori GitHub, semakin tinggi ",
-      "kesiapan portofolio digital mahasiswa untuk magang/kerja."
+      "Semakin tinggi ", nama_x_kecil, ", semakin tinggi ", nama_y_kecil, "."
     )
   } else if (p_b1 < 0.05 && b1 < 0) {
     kesimpulan <- paste0(
-      "Terdapat pengaruh negatif dan signifikan ", label_x,
-      " terhadap ", label_y, ". Persamaan regresinya adalah ", persamaan,
+      "Terdapat pengaruh negatif dan signifikan ", nama_x,
+      " terhadap ", nama_y, ". Persamaan regresinya adalah ", persamaan,
       " dengan R-squared sebesar ", angka_id(r2, 4), " (", kategori_r2(r2), ")."
     )
   } else {
     kesimpulan <- paste0(
-      "Tidak terdapat pengaruh yang signifikan ", label_x,
-      " terhadap ", label_y, " (", p_teks(p_b1), "). ",
+      "Tidak terdapat pengaruh yang signifikan ", nama_x,
+      " terhadap ", nama_y, " (", p_teks(p_b1), "). ",
       "Persamaan regresinya adalah ", persamaan,
       " dengan R-squared sebesar ", angka_id(r2, 4), "."
     )
@@ -558,7 +574,7 @@ jalankan_analisis <- function() {
   plot(X, Y,
        pch = 21, bg = rgb(0.20, 0.45, 0.75, 0.55), col = "white",
        cex = 1.5, xlim = c(1, 5), ylim = c(1, 5),
-       xlab = label_x, ylab = label_y,
+       xlab = nama_x, ylab = nama_y,
        main = "Hubungan X terhadap Y",
        cex.lab = 0.9, cex.main = 1.1)
   grid(col = "gray88", lty = 1)
@@ -629,16 +645,16 @@ jalankan_analisis <- function() {
     `Nama Responden` = nama,
     NIM = nim,
     Angkatan = angkatan,
-    `X (Pengelolaan Repositori GitHub)` = round(X, 2),
-    `Y (Kesiapan Portofolio Digital)` = round(Y, 2),
+    `X (Kebiasaan Dokumentasi Tugas Kuliah Menggunakan GitHub)` = round(X, 2),
+    `Y (Kesiapan Portofolio Digital Mahasiswa)` = round(Y, 2),
     check.names = FALSE
   )
 
   rekap_docx <- data.frame(
     No = seq_len(n),
     `Nama Responden` = nama,
-    `Variabel X (Pengelolaan Repositori GitHub)` = round(X, 2),
-    `Variabel Y (Kesiapan Portofolio Digital)` = round(Y, 2),
+    `Variabel X (Kebiasaan Dokumentasi Tugas Kuliah Menggunakan GitHub)` = round(X, 2),
+    `Variabel Y (Kesiapan Portofolio Digital Mahasiswa)` = round(Y, 2),
     check.names = FALSE
   )
 
